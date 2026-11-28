@@ -1,0 +1,36 @@
+name: Update banner stats
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: banner-stats
+  cancel-in-progress: true
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch live stats and patch banner SVGs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/update_banner_stats.py
+
+      - name: Commit and push if changed
+        run: |
+          if [ -n "$(git status --porcelain -- dark_mode.svg light_mode.svg)" ]; then
+            git config user.name "Saboor Sarem"
+            git config user.email "saboorsaremdanishyar@gmail.com"
+            git add dark_mode.svg light_mode.svg
+            git commit -m "Auto-update banner stats (repos, stars, followers)"
+            git push
+          else
+            echo "No changes — skip commit"
+          fi
