@@ -431,7 +431,7 @@ ICONS = {
 
 
 def build_stats() -> None:
-    """The 'Star Synergy' style cards: icon + label | value, in blood colours."""
+    """The 'Stars' style cards: icon + label | value, in blood colours."""
     user = api("/users/" + USER)
     stars = 0
     page = 1
@@ -445,7 +445,7 @@ def build_stats() -> None:
     contributions = total_text or str(sum(1 for _, l in days if l > 0))
 
     cards = [
-        ("star", "Star Synergy", f"{stars:,}"),
+        ("star", "Stars", f"{stars:,}"),
         ("contributions", "Contributions", contributions),
         ("repo", "Repositories", f"{user['public_repos']:,}"),
         ("followers", "Followers", f"{user['followers']:,}"),
@@ -466,7 +466,7 @@ def build_stats() -> None:
             f'<line x1="{x + cw - 116:.1f}" y1="{cy + 18}" x2="{x + cw - 116:.1f}" y2="{cy + ch - 18}" stroke="{EDGE}" stroke-width="1"/>'
             f'<text x="{x + cw - 18:.1f}" y="{cy + 51}" font-size="30" font-weight="800" fill="{TEXT}" text-anchor="end">{escape(value)}</text>'
         )
-    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" font-family="{FONT}" role="img" aria-label="Star Synergy {cards[0][2]}, {cards[1][2]} contributions, {cards[2][2]} repositories, {cards[3][2]} followers">
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" font-family="{FONT}" role="img" aria-label="Stars {cards[0][2]}, {cards[1][2]} contributions, {cards[2][2]} repositories, {cards[3][2]} followers">
 <rect width="{width}" height="{height}" rx="18" fill="{BG}"/>
 <rect x="0.5" y="0.5" width="{width - 1}" height="{height - 1}" rx="18" fill="none" stroke="{EDGE_SOFT}"/>
 {"".join(parts)}
