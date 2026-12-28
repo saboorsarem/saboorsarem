@@ -430,13 +430,22 @@ def build_static() -> None:
     build_contributions()
 
 
+def build_activity() -> None:
+    """The part a scheduled job refreshes: the calendar and the live counts."""
+    build_contributions()
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--gifs", action="store_true")
     ap.add_argument("--static", action="store_true")
+    ap.add_argument("--contributions", action="store_true", help="only refresh the activity calendar")
     ap.add_argument("--workers", type=int, default=6)
     args = ap.parse_args()
     ASSETS.mkdir(exist_ok=True)
+    if args.contributions:
+        build_activity()
+        return 0
     run_all = not (args.gifs or args.static)
     if args.gifs or run_all:
         build_gifs(args.workers)
