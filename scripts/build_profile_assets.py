@@ -109,7 +109,7 @@ def text_width(text: str, size: float, weight: str = "600") -> float:
 # --------------------------------------------------------------------------- GIFs
 
 
-def render_frames(stage: Path, width: int, height: int, fps: int, dur: float, out_dir: Path, workers: int) -> int:
+def render_frames(stage: Path, width: int, height: int, fps: int, dur: float, out_dir: Path, workers: int, offset: float = 0.0) -> int:
     chrome = find_chrome()
     if out_dir.exists():
         shutil.rmtree(out_dir)
@@ -118,7 +118,7 @@ def render_frames(stage: Path, width: int, height: int, fps: int, dur: float, ou
 
     def one(i: int) -> None:
         profile = Path(tempfile.gettempdir()) / f"profile_stage_profile_{i % 6}"
-        url = stage.as_uri() + f"?t={i / fps:.4f}"
+        url = stage.as_uri() + f"?t={i / fps + offset:.4f}"
         subprocess.run(
             [
                 str(chrome), "--headless=new", "--disable-gpu", "--hide-scrollbars",
@@ -154,12 +154,12 @@ def encode_gif(frames_dir: Path, fps: int, out: Path, colors: int = 160) -> None
 
 def build_gifs(workers: int = 6) -> None:
     tmp = ROOT / "out" / "frames"
-    for name, stage, w, h, fps, dur, colors in [
-        ("hero", STAGE_DIR / "hero.html", 1200, 460, 12, 9.0, 160),
-        ("footer", STAGE_DIR / "footer.html", 1200, 120, 12, 4.0, 96),
+    for name, stage, w, h, fps, dur, colors, offset in [
+        ("hero", STAGE_DIR / "hero.html", 1200, 460, 12, 9.0, 160, 0.5),
+        ("footer", STAGE_DIR / "footer.html", 1200, 120, 12, 4.0, 96, 0.0),
     ]:
         frames = tmp / name
-        count = render_frames(stage, w, h, fps, dur, frames, workers)
+        count = render_frames(stage, w, h, fps, dur, frames, workers, offset)
         print(f"{name}: rendered {count} frames at {w}x{h}")
         encode_gif(frames, fps, ASSETS / f"{name}.gif", colors)
 
