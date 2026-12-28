@@ -1,16 +1,56 @@
-<a href="https://saboorsarem.github.io/">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/saboorsarem/saboorsarem/main/dark_mode.svg">
-    <img alt="Saboor Sarem - Software Engineer" src="https://raw.githubusercontent.com/saboorsarem/saboorsarem/main/light_mode.svg" width="100%">
-  </picture>
-</a>
-
-<br><br>
-
-<div align="left">
-<a href="https://x.com/saborsarem"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/saboorsarem/saboorsarem/main/link_x_dark.svg"><img alt="X" src="https://raw.githubusercontent.com/saboorsarem/saboorsarem/main/link_x_light.svg" border="0"></picture></a><img src="https://raw.githubusercontent.com/saboorsarem/saboorsarem/main/spacer.png" width="30" height="1"><a href="https://www.linkedin.com/in/saboor-sarem-167151446/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/saboorsarem/saboorsarem/main/link_linkedin_dark.svg"><img alt="LinkedIn" src="https://raw.githubusercontent.com/saboorsarem/saboorsarem/main/link_linkedin_light.svg" border="0"></picture></a>
+<div align="center">
+  <a href="https://saboorsarem.github.io/"><img src="assets/hero.gif" width="100%" alt="Blood-red terminal hero: whoami, ls ~/work, blood --version, bloodcam --version, beside the name Saboor Sarem, systems engineer."></a>
 </div>
 
-<div align="left">
-<a href="https://t.me/saboorsarem"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/saboorsarem/saboorsarem/main/link_telegram_dark.svg"><img alt="Telegram" src="https://raw.githubusercontent.com/saboorsarem/saboorsarem/main/link_telegram_light.svg" border="0"></picture></a><img src="https://raw.githubusercontent.com/saboorsarem/saboorsarem/main/spacer.png" width="30" height="1"><a href="mailto:saboorsaremdanishyar@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/saboorsarem/saboorsarem/main/link_email_dark.svg"><img alt="Email" src="https://raw.githubusercontent.com/saboorsarem/saboorsarem/main/link_email_light.svg" border="0"></picture></a>
+<p align="center">
+  <a href="https://x.com/saborsarem"><img src="assets/link-x.svg" alt="X: @saborsarem"></a>&nbsp;
+  <a href="https://www.linkedin.com/in/saboor-sarem-167151446/"><img src="assets/link-linkedin.svg" alt="LinkedIn: saboor-sarem"></a>&nbsp;
+  <a href="https://t.me/saboorsarem"><img src="assets/link-telegram.svg" alt="Telegram: @saboorsarem"></a>&nbsp;
+  <a href="mailto:saboorsaremdanishyar@gmail.com"><img src="assets/link-email.svg" alt="Email: saboorsaremdanishyar@gmail.com"></a>&nbsp;
+  <a href="https://saboorsarem.github.io/"><img src="assets/link-site.svg" alt="Website: saboorsarem.github.io"></a>
+</p>
+
+I build native Windows software — mostly in the [Blood](https://github.com/anomalyco/blood) language, with C, Rust, C# and Python where they fit. No Electron, no webviews: Win32, Direct3D, WPF and small binaries that start instantly.
+
+## Selected work
+
+<table border="0" cellpadding="10" cellspacing="14" width="100%">
+  <tbody>
+    <tr>
+      <td width="50%" valign="top" bgcolor="#12060a">
+        <a href="https://github.com/saboorsarem/Blood-Office"><img src="assets/card-blood-office.jpg" width="100%" alt="Blood Office Writer: a document open in the native desktop office suite."></a>
+        <p><strong><a href="https://github.com/saboorsarem/Blood-Office">Blood Office</a></strong><br>
+        Native desktop office suite — Writer, Calc and Slides — written in Blood. Reads and writes DOCX, XLSX, PPTX, PDF, CSV and Markdown on a GPU-accelerated UI.</p>
+        <p><img src="assets/chips/chip-blood.svg" height="22" alt="Blood"> <img src="assets/chips/chip-win32.svg" height="22" alt="Win32"> <img src="assets/chips/chip-office-formats.svg" height="22" alt="DOCX, XLSX, PPTX"></p>
+      </td>
+      <td width="50%" valign="top" bgcolor="#12060a">
+        <a href="https://github.com/saboorsarem/BloodCam"><img src="assets/card-bloodcam.jpg" width="100%" alt="BloodCam window mode: the visible-window picker with a window selected."></a>
+        <p><strong><a href="https://github.com/saboorsarem/BloodCam">BloodCam</a></strong> &nbsp;·&nbsp; v0.1.2<br>
+        Windows screen and window recorder in pure Blood: DXGI capture, MJPEG in AVI, CLI + GUI, one 2.0 MB executable with its own application icon.</p>
+        <p><img src="assets/chips/chip-blood.svg" height="22" alt="Blood"> <img src="assets/chips/chip-dxgi.svg" height="22" alt="DXGI"> <img src="assets/chips/chip-windows.svg" height="22" alt="Windows"></p>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+**More on GitHub**
+
+| Repo | What it is |
+|---|---|
+| [awesome-blood](https://github.com/build-on-blood/awesome-blood) | Curated list of Blood tools, libraries, benchmarks and learning resources. |
+| [Rat-Windows](https://github.com/saboorsarem/Rat-Windows) | Little Snitch-style outbound connection monitor and application firewall for Windows (WPF). |
+| [modelfit](https://github.com/saboorsarem/modelfit) | Will this model run on your machine? Sizes weights and KV cache, picks a GGUF quant. |
+| [laptop-bench](https://github.com/saboorsarem/laptop-bench) | Benchmark coding models on the laptop you actually own: pass@1, tok/s, TTFT, RAM. |
+| [zapfast](https://github.com/saboorsarem/zapfast) | A fast native WhatsApp client in Rust and egui. |
+
+## Stack
+
+<img src="assets/tech-stack.svg" width="100%" alt="Stack: Blood 0.0.25, Win32, DXGI / D3D11, DWM, C, WPF / C#, Rust, Python, TypeScript, Node.js, Docker, GitHub Actions">
+
+## Activity
+
+<a href="https://github.com/users/saboorsarem/contributions"><img src="assets/contributions.svg" width="100%" alt="Contribution calendar from the last year with live repository, star and follower counts. Click for the live calendar."></a>
+
+<div align="center">
+  <img src="assets/footer.gif" width="100%" alt="Animated dripping-blood footer in dark crimson.">
 </div>

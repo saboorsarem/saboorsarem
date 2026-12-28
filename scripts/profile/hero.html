@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Saboor Sarem — hero</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #000; overflow: hidden; }
+  #stage {
+    position: relative; width: 1200px; height: 460px; overflow: hidden;
+    background:
+      radial-gradient(900px 520px at 10% 10%, rgba(160,18,32,0.30) 0%, rgba(60,8,14,0.12) 45%, rgba(0,0,0,0) 72%),
+      radial-gradient(700px 460px at 92% 88%, rgba(120,12,24,0.26) 0%, rgba(0,0,0,0) 70%),
+      #060203;
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+  }
+  #grid {
+    position: absolute; inset: 0;
+    background-image: radial-gradient(rgba(255,140,150,0.10) 1px, transparent 1.4px);
+    background-size: 26px 26px;
+    -webkit-mask-image: radial-gradient(60% 70% at 50% 45%, #000 0%, rgba(0,0,0,0.35) 60%, rgba(0,0,0,0) 100%);
+    mask-image: radial-gradient(60% 70% at 50% 45%, #000 0%, rgba(0,0,0,0.35) 60%, rgba(0,0,0,0) 100%);
+  }
+  #panel {
+    position: absolute; left: 44px; top: 78px; width: 716px; height: 318px;
+    border-radius: 14px; background: linear-gradient(180deg, #0d0407 0%, #090215 100%);
+    background: linear-gradient(180deg, #100508 0%, #080204 100%);
+    border: 1px solid #42121a;
+    box-shadow: 0 0 0 1px rgba(255,90,104,0.06), 0 24px 70px rgba(0,0,0,0.75), 0 0 90px rgba(200,30,43,0.20);
+    overflow: hidden; opacity: 0;
+  }
+  #bar {
+    height: 40px; display: flex; align-items: center; gap: 8px; padding: 0 16px;
+    background: linear-gradient(180deg, #1a0609 0%, #120407 100%); border-bottom: 1px solid #35101a;
+  }
+  .dot { width: 11px; height: 11px; border-radius: 50%; }
+  #barTitle { margin-left: 12px; font: 500 13px 'Consolas', monospace; color: #c98f95; letter-spacing: 0.02em; }
+  #body { padding: 16px 20px 0 20px; font: 400 16px/26px 'Consolas', monospace; }
+  .line { white-space: pre; }
+  .p { color: #ff5a63; }
+  .c { color: #f3e3e5; }
+  .o { color: #c89aa0; }
+  .k { color: #ff8f97; font-weight: 700; }
+  .w { color: #ffffff; }
+  .g { color: #8a5b60; }
+  .cursor { display: inline-block; width: 9px; height: 18px; margin-left: 2px; vertical-align: -3px; background: #ff5a63; }
+
+  #right { position: absolute; left: 806px; top: 74px; width: 350px; }
+  #drop { width: 62px; height: 86px; opacity: 0; transform-origin: 50% 100%;
+    filter: drop-shadow(0 0 18px rgba(255,70,86,0.9)) drop-shadow(0 0 46px rgba(200,30,43,0.7)); }
+  #name { margin-top: 14px; font-weight: 800; font-size: 68px; line-height: 0.96; letter-spacing: -0.015em; opacity: 0; }
+  #name span {
+    display: inline-block;
+    background: linear-gradient(180deg, #ffffff 0%, #ffe9eb 34%, #f3b3ba 68%, #c8555f 100%);
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;
+  }
+  #nameWrap { filter: drop-shadow(0 0 26px rgba(200,30,43,0.55)) drop-shadow(0 8px 26px rgba(0,0,0,0.9)); }
+  #rule { margin-top: 18px; height: 1px; width: 0;
+    background: linear-gradient(90deg, rgba(255,120,132,0.95) 0%, rgba(255,120,132,0.25) 70%, rgba(255,120,132,0) 100%); }
+  #role { margin-top: 14px; font-weight: 600; font-size: 18px; color: #ffc2c7; letter-spacing: 0.01em; opacity: 0; white-space: nowrap;
+    text-shadow: 0 0 22px rgba(200,30,43,0.6); }
+  #tag { margin-top: 10px; font-weight: 500; font-size: 12px; letter-spacing: 0.30em; text-transform: uppercase; color: #b98a8f; opacity: 0; white-space: nowrap; }
+
+  #sweep { position: absolute; top: -140px; left: 0; width: 420px; height: 760px; opacity: 0; mix-blend-mode: screen;
+    background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,224,228,0.10) 34%, rgba(255,255,255,0.34) 50%, rgba(255,224,228,0.10) 66%, rgba(255,255,255,0) 100%); }
+  #vignette { position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(115% 105% at 50% 50%, rgba(0,0,0,0) 46%, rgba(0,0,0,0.55) 82%, rgba(0,0,0,0.88) 100%); }
+  #scan { position: absolute; inset: 0; pointer-events: none; opacity: 0.5;
+    background: repeating-linear-gradient(180deg, rgba(255,255,255,0.022) 0px, rgba(255,255,255,0.022) 1px, rgba(0,0,0,0) 1px, rgba(0,0,0,0) 3px); }
+  #fade { position: absolute; inset: 0; background: #000; opacity: 0; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="grid"></div>
+  <div id="panel">
+    <div id="bar">
+      <div class="dot" style="background:#c81e2b"></div>
+      <div class="dot" style="background:#6b1a22"></div>
+      <div class="dot" style="background:#3a1016"></div>
+      <div id="barTitle">saboor@sarem ~ zsh</div>
+    </div>
+    <div id="body"></div>
+  </div>
+  <div id="right">
+    <svg id="drop" viewBox="0 0 64 88" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="dg" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#ff8f97"/><stop offset="0.45" stop-color="#f2374a"/><stop offset="1" stop-color="#a80f1e"/>
+        </linearGradient>
+        <radialGradient id="dh" cx="0.36" cy="0.42" r="0.5">
+          <stop offset="0" stop-color="#fff1f2" stop-opacity="0.95"/><stop offset="0.5" stop-color="#ffb3ba" stop-opacity="0.35"/><stop offset="1" stop-color="#ffb3ba" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <path d="M32 2c11 15 19 26 19 36a19 19 0 0 1-38 0c0-10 8-21 19-36z" fill="url(#dg)"/>
+      <ellipse cx="25" cy="40" rx="7" ry="10" fill="url(#dh)"/>
+    </svg>
+    <div id="nameWrap">
+      <div id="name"><span>S</span><span>A</span><span>B</span><span>O</span><span>O</span><span>R</span><br><span>S</span><span>A</span><span>R</span><span>E</span><span>M</span></div>
+    </div>
+    <div id="rule"></div>
+    <div id="role">Systems engineer · Windows &amp; native</div>
+    <div id="tag">Blood · C · Rust · Python</div>
+  </div>
+  <div id="sweep"></div>
+  <div id="scan"></div>
+  <div id="vignette"></div>
+  <div id="fade"></div>
+</div>
+<script>
+(function () {
+  const T = parseFloat(new URLSearchParams(location.search).get("t") || "0");
+  const DUR = 9.0;
+  const $ = (id) => document.getElementById(id);
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const seg = (t, a, b) => clamp((t - a) / (b - a), 0, 1);
+  const mix = (a, b, p) => a + (b - a) * p;
+  const easeOutCubic = (p) => 1 - Math.pow(1 - p, 3);
+  const easeInCubic = (p) => p * p * p;
+
+  // ---- terminal script ----
+  const STEPS = [
+    { cmd: "whoami", t0: 0.55, dur: 0.55, out: '<span class="k">saboor sarem</span><span class="g"> · </span><span class="o">software engineer</span>', outAt: 1.22 },
+    { cmd: "ls ~/work", t0: 1.78, dur: 0.55, out: '<span class="w">blood-office</span>  <span class="w">bloodcam</span>  <span class="o">awesome-blood</span>  <span class="o">rat-windows</span>', outAt: 2.45 },
+    { cmd: "blood --version", t0: 2.98, dur: 0.60, out: '<span class="o">blood</span> <span class="w">0.0.25</span><span class="g">  ·  </span><span class="o">blood-office</span> <span class="w">0.11.0</span><span class="g">  ·  </span><span class="o">bloodcam</span> <span class="w">0.1.2</span>', outAt: 3.70 },
+    { cmd: "bloodcam --version", t0: 4.28, dur: 0.66, out: '<span class="w">BloodCam</span> <span class="k">0.1.2</span><span class="g">  ·  </span><span class="o">native windows recorder · 2.0 MB</span>', outAt: 5.02 },
+  ];
+  const IDLE_AT = 5.55;
+
+  let html = "";
+  let typing = null;
+  for (const s of STEPS) {
+    const p = seg(T, s.t0, s.t0 + s.dur);
+    const shown = Math.floor(s.cmd.length * p);
+    html += `<div class="line"><span class="p">$</span> <span class="c">${s.cmd.slice(0, shown)}</span></div>`;
+    if (p < 1) { typing = true; break; }
+    const o = seg(T, s.outAt, s.outAt + 0.28);
+    if (o > 0) {
+      html += `<div class="line o" style="opacity:${easeOutCubic(o)}">${s.out}</div>`;
+      if (o < 1) typing = null;
+    } else { typing = null; }
+  }
+  const idle = T >= IDLE_AT;
+  if (idle) html += `<div class="line"><span class="p">$</span> <span class="cursor" style="opacity:${(Math.sin((T - IDLE_AT) * 7.5) > 0) ? 1 : 0.12}"></span></div>`;
+  else if (typing || T < STEPS[0].t0 + STEPS[0].dur) {
+    const blink = (Math.sin(T * 15) > 0) ? 1 : 0.15;
+    html += `<div class="line" style="opacity:${blink}"><span class="cursor"></span></div>`;
+  }
+  $("body").innerHTML = html;
+
+  // ---- panel entrance ----
+  const pin = easeOutCubic(seg(T, 0.0, 0.5));
+  $("panel").style.opacity = pin;
+  $("panel").style.transform = `translateY(${mix(18, 0, pin)}px)`;
+
+  // ---- right column ----
+  const dIn = easeOutCubic(seg(T, 0.18, 0.85));
+  $("drop").style.opacity = dIn;
+  $("drop").style.transform = `translateY(${mix(-40, 0, dIn)}px) scale(${mix(0.7, 1, dIn)}) scaleY(${1 + 0.25 * (1 - dIn)})`;
+  const nIn = seg(T, 0.35, 0.75);
+  $("name").style.opacity = nIn;
+  const spans = $("name").querySelectorAll("span");
+  spans.forEach((el, i) => {
+    const s = 0.35 + i * 0.045;
+    const p = easeOutCubic(seg(T, s, s + 0.5));
+    el.style.opacity = p;
+    el.style.transform = `translateY(${mix(22, 0, p)}px)`;
+  });
+  const ruleP = easeOutCubic(seg(T, 1.0, 1.55));
+  $("rule").style.width = `${ruleP * 300}px`;
+  const roleP = easeOutCubic(seg(T, 1.15, 1.7));
+  $("role").style.opacity = roleP;
+  $("role").style.transform = `translateY(${mix(8, 0, roleP)}px)`;
+  const tagP = easeOutCubic(seg(T, 1.35, 1.95));
+  $("tag").style.opacity = tagP;
+  $("tag").style.letterSpacing = `${mix(0.34, 0.30, tagP)}em`;
+
+  // ---- light sweep passes (over the name) ----
+  let sweepOpacity = 0, sweepX = 0;
+  for (const [a, b] of [[3.05, 4.05], [6.05, 7.05]]) {
+    const p = seg(T, a, b);
+    if (p > 0 && p < 1) {
+      sweepX = mix(760, 1260, easeOutCubic(p));
+      sweepOpacity = Math.sin(p * Math.PI) * 0.85;
+    }
+  }
+  $("sweep").style.opacity = sweepOpacity;
+  $("sweep").style.transform = `translateX(${sweepX}px) skewX(-16deg)`;
+
+  // ---- fade in / out ----
+  const fout = easeInCubic(seg(T, 8.25, DUR));
+  $("fade").style.opacity = fout;
+})();
+</script>
+</body>
+</html>
