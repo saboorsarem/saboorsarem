@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="230" height="40" viewBox="0 0 230 40" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="Website: saboorsarem.github.io">
-<rect x="0.5" y="0.5" width="229" height="39" rx="10" fill="#12060a"/>
-<rect x="0.5" y="0.5" width="229" height="39" rx="10" fill="none" stroke="#4a141c"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="244" height="40" viewBox="0 0 244 40" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="Website: saboorsarem.github.io">
+<rect x="0.5" y="0.5" width="243" height="39" rx="10" fill="#12060a"/>
+<rect x="0.5" y="0.5" width="243" height="39" rx="10" fill="none" stroke="#4a141c"/>
 <circle cx="17" cy="20.0" r="4" fill="#ff5a63"/>
 <circle cx="17" cy="20.0" r="8" fill="none" stroke="#ff5a63" stroke-opacity="0.35"/>
 <text x="32" y="24.7" font-size="13.5" font-weight="700" fill="#ffe9eb">Website</text>
-<text x="94.0" y="24.7" font-size="11.5" font-weight="500" fill="#b98a8f">saboorsarem.github.io</text>
+<text x="96.6" y="24.7" font-size="11.5" font-weight="500" fill="#b98a8f">saboorsarem.github.io</text>
 </svg>

@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="138" height="40" viewBox="0 0 138 40" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="X: @saborsarem">
-<rect x="0.5" y="0.5" width="137" height="39" rx="10" fill="#12060a"/>
-<rect x="0.5" y="0.5" width="137" height="39" rx="10" fill="none" stroke="#4a141c"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="130" height="40" viewBox="0 0 130 40" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="X: @saborsarem">
+<rect x="0.5" y="0.5" width="129" height="39" rx="10" fill="#12060a"/>
+<rect x="0.5" y="0.5" width="129" height="39" rx="10" fill="none" stroke="#4a141c"/>
 <circle cx="17" cy="20.0" r="4" fill="#ff5a63"/>
 <circle cx="17" cy="20.0" r="8" fill="none" stroke="#ff5a63" stroke-opacity="0.35"/>
 <text x="32" y="24.7" font-size="13.5" font-weight="700" fill="#ffe9eb">X</text>
-<text x="48.8" y="24.7" font-size="11.5" font-weight="500" fill="#b98a8f">@saborsarem</text>
+<text x="47.2" y="24.7" font-size="11.5" font-weight="500" fill="#b98a8f">@saborsarem</text>
 </svg>
