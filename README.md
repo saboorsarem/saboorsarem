@@ -47,7 +47,7 @@ I build native Windows software — mostly in the [Blood](https://github.com/ano
 
 ## Stack
 
-<img src="assets/tech-stack.svg" width="100%" alt="Stack: Blood 0.0.25, Win32, DXGI / D3D11, DWM, C, WPF / C#, Rust, Python, TypeScript, Node.js, Docker, GitHub Actions">
+<img src="assets/tech-stack.svg" width="100%" alt="Stack: Blood 0.0.26, Win32, DXGI / D3D11, DWM, C, WPF / C#, Rust, Python, TypeScript, Node.js, Docker, GitHub Actions">
 
 ## Activity
 
