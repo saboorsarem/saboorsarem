@@ -422,17 +422,73 @@ def build_contributions() -> None:
     print(f"wrote assets/contributions.svg ({total_contribs} contributions, {stars} stars)")
 
 
+ICONS = {
+    "star": "M12 2.2l2.95 6.4 6.95.85-5.1 4.8 1.3 6.85L12 17.7 5.9 21.1l1.3-6.85L2.1 9.45l6.95-.85z",
+    "repo": "M5 3h11a3 3 0 0 1 3 3v15H8a3 3 0 0 1-3-3V5a2 2 0 0 1 2-2zm2 4h9V5.8H7zm0 3v6h9v-6z",
+    "followers": "M12 12.4a4.2 4.2 0 1 0 0-8.4 4.2 4.2 0 0 0 0 8.4zm0 2c-4.3 0-7.5 2.3-7.5 5.2V21h15v-1.4c0-2.9-3.2-5.2-7.5-5.2z",
+    "contributions": "M3.5 3.5h7v7h-7zm10 0h7v7h-7zm-10 10h7v7h-7zm10 0h7v7h-7z",
+}
+
+
+def build_stats() -> None:
+    """The 'Star Synergy' style cards: icon + label | value, in blood colours."""
+    user = api("/users/" + USER)
+    stars = 0
+    page = 1
+    while True:
+        repos = api(f"/users/{USER}/repos?per_page=100&page={page}")
+        stars += sum(r.get("stargazers_count", 0) for r in repos)
+        if len(repos) < 100:
+            break
+        page += 1
+    days, total_text = fetch_contributions()
+    contributions = total_text or str(sum(1 for _, l in days if l > 0))
+
+    cards = [
+        ("star", "Star Synergy", f"{stars:,}"),
+        ("contributions", "Contributions", contributions),
+        ("repo", "Repositories", f"{user['public_repos']:,}"),
+        ("followers", "Followers", f"{user['followers']:,}"),
+    ]
+    width, height = 1200, 104
+    pad, gap = 44, 16
+    cw = (width - pad * 2 - gap * 3) / 4
+    ch = 84
+    cy = 10
+    parts = []
+    for i, (icon, label, value) in enumerate(cards):
+        x = pad + i * (cw + gap)
+        parts.append(
+            f'<rect x="{x:.1f}" y="{cy}" width="{cw:.1f}" height="{ch}" rx="16" fill="{PANEL}" stroke="{EDGE}"/>'
+            f'<rect x="{x + 1:.1f}" y="{cy + 1}" width="{cw - 2:.1f}" height="{ch - 2}" rx="15" fill="none" stroke="{RED_DEEP}" stroke-opacity="0.18"/>'
+            f'<g transform="translate({x + 18:.1f} {cy + 27}) scale(1.25)" fill="{RED}"><path d="{ICONS[icon]}"/></g>'
+            f'<text x="{x + 60:.1f}" y="{cy + 47}" font-size="13.5" font-weight="700" letter-spacing="0.4" fill="{TEXT}">{escape(label)}</text>'
+            f'<line x1="{x + cw - 116:.1f}" y1="{cy + 18}" x2="{x + cw - 116:.1f}" y2="{cy + ch - 18}" stroke="{EDGE}" stroke-width="1"/>'
+            f'<text x="{x + cw - 18:.1f}" y="{cy + 51}" font-size="30" font-weight="800" fill="{TEXT}" text-anchor="end">{escape(value)}</text>'
+        )
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" font-family="{FONT}" role="img" aria-label="Star Synergy {cards[0][2]}, {cards[1][2]} contributions, {cards[2][2]} repositories, {cards[3][2]} followers">
+<rect width="{width}" height="{height}" rx="18" fill="{BG}"/>
+<rect x="0.5" y="0.5" width="{width - 1}" height="{height - 1}" rx="18" fill="none" stroke="{EDGE_SOFT}"/>
+{"".join(parts)}
+</svg>
+'''
+    (ASSETS / "stats.svg").write_text(svg, encoding="utf-8")
+    print(f"wrote assets/stats.svg (stars={stars}, repos={user['public_repos']}, followers={user['followers']}, contributions={contributions})")
+
+
 def build_static() -> None:
     build_tech_stack()
     build_chips()
     build_links()
     build_cards()
     build_contributions()
+    build_stats()
 
 
 def build_activity() -> None:
-    """The part a scheduled job refreshes: the calendar and the live counts."""
+    """The part a scheduled job refreshes: the calendar, the cards and the live counts."""
     build_contributions()
+    build_stats()
 
 
 def main() -> int:
