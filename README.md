@@ -10,7 +10,7 @@
   <a href="https://saboorsarem.github.io/"><img src="assets/link-site.svg" alt="Website: saboorsarem.github.io"></a>
 </p>
 
-<img src="assets/stats.svg" width="100%" alt="Star Synergy: 86 stars, 403 contributions, 15 repositories, 4 followers.">
+<a href="https://github.com/saboorsarem"><img src="assets/stats.svg" width="100%" alt="Star Synergy: stars, contributions, repositories and followers — click to open the GitHub profile."></a>
 
 I build native Windows software — mostly in the [Blood](https://github.com/anomalyco/blood) language, with C, Rust, C# and Python where they fit. No Electron, no webviews: Win32, Direct3D, WPF and small binaries that start instantly.
 
