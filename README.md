@@ -21,9 +21,9 @@ I build native Windows software — mostly in the [Blood](https://github.com/ano
     <tr>
       <td width="50%" valign="top" bgcolor="#12060a">
         <a href="https://github.com/saboorsarem/Blood-Office"><img src="assets/card-blood-office.jpg" width="100%" alt="Blood Office Writer: a document open in the native desktop office suite."></a>
-        <p><strong><a href="https://github.com/saboorsarem/Blood-Office">Blood Office</a></strong><br>
-        Native desktop office suite — Writer, Calc and Slides — written in Blood. Reads and writes DOCX, XLSX, PPTX, PDF, CSV and Markdown on a GPU-accelerated UI.</p>
-        <p><img src="assets/chips/chip-blood.svg" height="22" alt="Blood"> <img src="assets/chips/chip-win32.svg" height="22" alt="Win32"> <img src="assets/chips/chip-office-formats.svg" height="22" alt="DOCX, XLSX, PPTX"></p>
+        <p><strong><a href="https://github.com/saboorsarem/Blood-Office">Blood Office</a></strong> &nbsp;·&nbsp; v0.15.0<br>
+        Native desktop office suite — Writer, Calc and Slides — written in Blood. DOCX, XLSX, PPTX, PDF, CSV and Markdown on a GPU-accelerated UI. Windows, Linux and macOS.</p>
+        <p><img src="assets/chips/chip-blood.svg" height="22" alt="Blood"> <img src="assets/chips/chip-win32.svg" height="22" alt="Win32"> <img src="assets/chips/chip-linux.svg" height="22" alt="Linux"> <img src="assets/chips/chip-macos.svg" height="22" alt="macOS"> <img src="assets/chips/chip-office-formats.svg" height="22" alt="DOCX, XLSX, PPTX"></p>
       </td>
       <td width="50%" valign="top" bgcolor="#12060a">
         <a href="https://github.com/saboorsarem/BloodCam"><img src="assets/card-bloodcam.jpg" width="100%" alt="BloodCam window mode: the visible-window picker with a window selected."></a>
