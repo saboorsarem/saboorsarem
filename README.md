@@ -45,6 +45,8 @@ I build native Windows software — mostly in the [Blood](https://github.com/ano
 | [laptop-bench](https://github.com/saboorsarem/laptop-bench) | Benchmark coding models on the laptop you actually own: pass@1, tok/s, TTFT, RAM. |
 | [zapfast](https://github.com/saboorsarem/zapfast) | A fast native WhatsApp client in Rust and egui. |
 
+Member of [Build on Blood](https://github.com/build-on-blood), the Blood ecosystem organization. [Blood Office](https://github.com/saboorsarem/Blood-Office) is listed in [awesome-blood](https://github.com/build-on-blood/awesome-blood).
+
 ## Stack
 
 <img src="assets/tech-stack.svg" width="100%" alt="Stack: Blood 0.0.26, Win32, DXGI / D3D11, DWM, C, WPF / C#, Rust, Python, TypeScript, Node.js, Docker, GitHub Actions">
