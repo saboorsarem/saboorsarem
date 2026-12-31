@@ -198,7 +198,7 @@ def escape(text: str) -> str:
 
 def build_tech_stack() -> None:
     rows = [
-        [("Blood", "0.0.28"), ("Win32", ""), ("DXGI · D3D11", ""), ("DWM", ""), ("C", ""), ("WPF · C#", "")],
+        [("Blood", "0.0.29"), ("Win32", ""), ("DXGI · D3D11", ""), ("DWM", ""), ("C", ""), ("WPF · C#", "")],
         [("Rust", ""), ("Python", ""), ("TypeScript", ""), ("Node.js", ""), ("Docker", ""), ("GitHub Actions", "")],
     ]
     width = 1200
