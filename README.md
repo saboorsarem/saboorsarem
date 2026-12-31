@@ -49,7 +49,7 @@ Member of [Build on Blood](https://github.com/build-on-blood), the Blood ecosyst
 
 ## Stack
 
-<img src="assets/tech-stack.svg" width="100%" alt="Stack: Blood 0.0.26, Win32, DXGI / D3D11, DWM, C, WPF / C#, Rust, Python, TypeScript, Node.js, Docker, GitHub Actions">
+<img src="assets/tech-stack.svg" width="100%" alt="Stack: Blood 0.0.28, Win32, DXGI / D3D11, DWM, C, WPF / C#, Rust, Python, TypeScript, Node.js, Docker, GitHub Actions">
 
 ## Activity
 
