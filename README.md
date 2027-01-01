@@ -40,9 +40,12 @@ I build native Windows software — mostly in the [Blood](https://github.com/ano
 | Repo | What it is |
 |---|---|
 | [awesome-blood](https://github.com/build-on-blood/awesome-blood) | Curated list of Blood tools, libraries, benchmarks and learning resources. |
+| [bloodOS](https://github.com/saboorsarem/bloodOS) | Phased pure-Blood operating-system project: userspace CLI plus a bootable x86-64 kernel. |
+| [blood-linux](https://github.com/saboorsarem/blood-linux) | Pure-Blood Linux userspace toolbox: 20 coreutils-style commands, zero FFI. |
+| [blood-stars](https://github.com/saboorsarem/blood-stars) | Native Blood star-history chart generator for READMEs (SVG, Blood theme, zero FFI). |
 | [Rat-Windows](https://github.com/saboorsarem/Rat-Windows) | Little Snitch-style outbound connection monitor and application firewall for Windows (WPF). |
-| [modelfit](https://github.com/saboorsarem/modelfit) | Will this model run on your machine? Sizes weights and KV cache, picks a GGUF quant. |
-| [laptop-bench](https://github.com/saboorsarem/laptop-bench) | Benchmark coding models on the laptop you actually own: pass@1, tok/s, TTFT, RAM. |
+| [kitesurf-windows](https://github.com/saboorsarem/kitesurf-windows) | Native Windows client for the Kitesurf browser engine: C#/WPF over CDP, no Chromium. |
+| [zcode-rtl](https://github.com/saboorsarem/zcode-rtl) | RTL text and layout plugin for ZCode: Arabic, Hebrew, Persian and Urdu. |
 | [zapfast](https://github.com/saboorsarem/zapfast) | A fast native WhatsApp client in Rust and egui. |
 
 Member of [Build on Blood](https://github.com/build-on-blood), the Blood ecosystem organization. [Blood Office](https://github.com/saboorsarem/Blood-Office) is listed in [awesome-blood](https://github.com/build-on-blood/awesome-blood).
